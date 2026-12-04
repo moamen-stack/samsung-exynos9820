@@ -58,7 +58,7 @@ jobs:
                        name="Cruel-OC-KSUN" \
                        toolchain=$TOOLCHAIN \
                        +300hz \
-                       +bbr \
+                       +tcp_bbr \
                        +nohardening \
                        +ttl \
                        +wireguard \
