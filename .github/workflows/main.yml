@@ -53,21 +53,21 @@ jobs:
       - name: Setup KernelSU-Next
         run: |
           set -e -o pipefail
-          ./cruelbuild config                    \
+          ./cruelbuild config \
                        model=${{ matrix.model }} \
-                       name="Cruel-OC-KSUN"        \
-                       toolchain=$TOOLCHAIN      \                       
-                       +300hz                    \
-                       +bbr                      \
-                       +nohardening              \
-                       +ttl                      \
-                       +wireguard                \
-                       +cifs                     \
-                       +sdfat                    \
-                       +ntfs                     \
-                       +force_dex_wqhd           \
-                       +morosound                \
-                       +boeffla_wl_blocker       \
+                       name="Cruel-OC-KSUN" \
+                       toolchain=$TOOLCHAIN \                       
+                       +300hz \
+                       +bbr \
+                       +nohardening \
+                       +ttl \
+                       +wireguard \
+                       +cifs \
+                       +sdfat \
+                       +ntfs \
+                       +force_dex_wqhd \
+                       +morosound \
+                       +boeffla_wl_blocker \
           2>&1 | tee config.info
 
       - name: Install gcc-aarch64-linux-gnu
