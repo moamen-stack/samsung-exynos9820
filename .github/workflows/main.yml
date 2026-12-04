@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [ "G970F,G973F,G975F", "N975F" ]
+        model: [ "N975F" ]
 
     steps:
       - uses: actions/checkout@v3
@@ -50,14 +50,15 @@ jobs:
             ccache-${{ env.TOOLCHAIN }}-${{ steps.ccache_model_key.outputs.KEY }}-
             ccache-${{ env.TOOLCHAIN }}-
 
-      - name: Kernel Configure
+      - name: Setup KernelSU-Next
         run: |
           set -e -o pipefail
           ./cruelbuild config                    \
                        model=${{ matrix.model }} \
-                       name="Cruel-devel"        \
-                       toolchain=$TOOLCHAIN      \
-                       +magisk                   \
+                       name="Cruel-OC-KSUN"        \
+                       toolchain=$TOOLCHAIN      \                       
+                       +300hz                    \
+                       +bbr                      \
                        +nohardening              \
                        +ttl                      \
                        +wireguard                \
