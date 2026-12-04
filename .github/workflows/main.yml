@@ -56,7 +56,7 @@ jobs:
           ./cruelbuild config \
                        model=${{ matrix.model }} \
                        name="Cruel-OC-KSUN" \
-                       toolchain=$TOOLCHAIN \                       
+                       toolchain=$TOOLCHAIN \
                        +300hz \
                        +bbr \
                        +nohardening \
