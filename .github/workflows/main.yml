@@ -57,6 +57,7 @@ jobs:
                        model=${{ matrix.model }} \
                        name="Cruel-OC-KSUN" \
                        toolchain=$TOOLCHAIN \
+                       -magisk \
                        +300hz \
                        +tcp_bbr \
                        +nohardening \
